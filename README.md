@@ -111,7 +111,7 @@ Full Paper執筆を支援する Claude Code 環境。
 
 | Skill | 対応章 | ナレッジの要点 |
 |-------|--------|---------------|
-| `abstract-orchestrator` | Abstract | 5 部構成(問題提起→技術的アプローチ→評価概要→Contributions→意義)。User study の詳細(N・条件数)を冒頭に置かない。Contributions は境界が読める形で「結果/発見」として書く。指標の羅列と、本文でしか定義されない語を避ける |
+| `abstract-orchestrator` | Abstract | 5 部構成(問題提起→技術的アプローチ→評価概要→Contributions→意義)。User study の詳細(N・条件数)を冒頭に置かない。Contributions は境界が読める形で「結果/発見」として書く。指標の羅列と、本文でしか定義されない語を避ける。鍵は「その問題はなぜ問題か」(原因・着眼点)で、手法はそれに対応させる。Nature の summary paragraph の型 |
 | `introduction-orchestrator` | Introduction | Heilmeier の 4 つの問いに対応する 4 段落+末尾は番号付き Contributions 箇条書き(RQ で終わらせない)。Abstract と数・順序を一致させる。Contribution は実証したことだけで書く。問いは主張したいギャップから立て(実務上の転用を問いにしない)、先行研究の範囲の全称文は本文で確かめる。複数要因の研究は「問題→既知→なぜ未解決→要素ごとの知見→実験→RQ・仮説」。Intro を変えたら下流の章を同じ語で直す |
 | `related-work-orchestrator` | Related Work | 冒頭 headline 段落で「何の観点でまとめるか」を宣言。subsection タイトルと中身を一致させる。citation dump 禁止。節末でギャップを明確化し本研究へつなぐ。中核主張が 1 つなら漏斗型に並べ、研究の羅列でなくパターンから書く。著者の結論の言い回しや操作の範囲は、本文の検定と条件の表で確かめてから使う |
 | `method-orchestrator` | Method / System | 設計選択を Requirements→Candidates→Decision で正当化。パラメータ値に pilot/先行研究の根拠。「novel な手法」でなく「established components の実験プラットフォーム」と位置づける。ハード型番は User Study 章へ。束ねた条件は属性の対照表で定義し、アニメーション・音声・言語などの実装記述と、刺激が表現できないこと(表情など)を落とさない。一方の条件だけを外部のデータで位置づけない |
