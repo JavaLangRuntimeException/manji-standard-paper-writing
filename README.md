@@ -95,6 +95,7 @@ Full Paper執筆を支援する Claude Code 環境。
 大きな変更を原稿に入れる**前に**、変更内容を `docs/spec/NNNN-<slug>.md` の設計書として確定させる管理者。原稿にも spec にも自分では書きません(spec 本文は `paper-spec-writer`、裏取りは `paper-researcher` に委譲)。
 
 - **対象**: 章構成の変更、主張・contribution の変更、実験/分析の追加記述、メジャーリバイズ、査読対応方針。誤字修正レベルには使わない
+- **査読対応・再投稿**: 差分に入る前に、査読の仕分け、投稿先の規定と追加実験の要否、主張の絞り込み表、ラベルの置換表、分量の予算、データと実装の担当者への依頼項目を固める
 - **spec の中身**: 現状(file:line 付き) / 章・段落単位の Before→After 差分 / 他章への波及(Abstract↔Intro 整合・用語・相互参照) / リサーチ結果(出典付き) / open questions(解決経路付き) / 受け入れチェックリスト
 - **ライフサイクル**: `draft` →(ユーザー承認)→ `approved` →(/paper-orchestrator が実装)→ `implemented`
 - **使い方**:
@@ -110,17 +111,17 @@ Full Paper執筆を支援する Claude Code 環境。
 
 | Skill | 対応章 | ナレッジの要点 |
 |-------|--------|---------------|
-| `abstract-orchestrator` | Abstract | 5 部構成(問題提起→技術的アプローチ→評価概要→Contributions→意義)。User study の詳細(N・条件数)を冒頭に置かない。Contributions は境界が読める形で「結果/発見」として書く |
-| `introduction-orchestrator` | Introduction | Heilmeier の 4 つの問いに対応する 4 段落+末尾は番号付き Contributions 箇条書き(RQ で終わらせない)。Abstract と数・順序を一致させる |
-| `related-work-orchestrator` | Related Work | 冒頭 headline 段落で「何の観点でまとめるか」を宣言。subsection タイトルと中身を一致させる。citation dump 禁止。節末でギャップを明確化し本研究へつなぐ |
-| `method-orchestrator` | Method / System | 設計選択を Requirements→Candidates→Decision で正当化。パラメータ値に pilot/先行研究の根拠。「novel な手法」でなく「established components の実験プラットフォーム」と位置づける。ハード型番は User Study 章へ |
-| `user-study-orchestrator` | User Study / Evaluation | Participants / Design+Hypotheses / Measures / Procedure / Analysis の 5 構成。仮説は引用付き根拠+方向明示の比較形。条件名は省略形で統一。時系列 Procedure+倫理審査 |
-| `results-orchestrator` | Results | 事実のみ(解釈は Discussion へ)。従属変数ごとに段落、図表参照→主効果→交互作用→post-hoc の順。全仮説に supported/partially/not supported を明示。効果量併記、比較級は "than X" 必須 |
-| `discussion-orchestrator` | Discussion | Results の再掲でなくメカニズム説明。引用動詞(consistent with / contrasts with / extends)は文献の実際の主張を確認して選ぶ。交互作用なしも独立した発見として議論 |
-| `design-implications-orchestrator` | Design Implications | 事実→推奨→トレードオフ→緩和策(引用付き)のセット。曖昧な最上級禁止。専門用語は初出で機能説明。応用文脈別(教育/エンタメ/訓練/長時間)の推奨 |
-| `limitations-orchestrator` | Limitations / Future Directions | 太字ラベル付き 3-5 個。事実→許容理由→未解決の問い→field への意義の構造。実験結果から浮上した limitation を最低 1 つ。隠蔽も自虐もしない |
+| `abstract-orchestrator` | Abstract | 5 部構成(問題提起→技術的アプローチ→評価概要→Contributions→意義)。User study の詳細(N・条件数)を冒頭に置かない。Contributions は境界が読める形で「結果/発見」として書く。指標の羅列と、本文でしか定義されない語を避ける |
+| `introduction-orchestrator` | Introduction | Heilmeier の 4 つの問いに対応する 4 段落+末尾は番号付き Contributions 箇条書き(RQ で終わらせない)。Abstract と数・順序を一致させる。Contribution は実証したことだけで書く。問いは主張したいギャップから立て(実務上の転用を問いにしない)、先行研究の範囲の全称文は本文で確かめる。複数要因の研究は「問題→既知→なぜ未解決→要素ごとの知見→実験→RQ・仮説」。Intro を変えたら下流の章を同じ語で直す |
+| `related-work-orchestrator` | Related Work | 冒頭 headline 段落で「何の観点でまとめるか」を宣言。subsection タイトルと中身を一致させる。citation dump 禁止。節末でギャップを明確化し本研究へつなぐ。中核主張が 1 つなら漏斗型に並べ、研究の羅列でなくパターンから書く。著者の結論の言い回しや操作の範囲は、本文の検定と条件の表で確かめてから使う |
+| `method-orchestrator` | Method / System | 設計選択を Requirements→Candidates→Decision で正当化。パラメータ値に pilot/先行研究の根拠。「novel な手法」でなく「established components の実験プラットフォーム」と位置づける。ハード型番は User Study 章へ。束ねた条件は属性の対照表で定義し、アニメーション・音声・言語などの実装記述と、刺激が表現できないこと(表情など)を落とさない。一方の条件だけを外部のデータで位置づけない |
+| `user-study-orchestrator` | User Study / Evaluation | Participants / Design+Hypotheses / Measures / Procedure / Analysis の 5 構成。仮説は引用付き根拠+方向明示の比較形。条件名は省略形で統一。時系列 Procedure+倫理審査。条件別の属性と除外、指標の役割表、知覚と実装の両面の操作チェック、教示と開示。各指標の理由に引用、計画上の選択の理由は本研究の問いから、研究目的の伝え方を書く |
+| `results-orchestrator` | Results | 事実のみ(解釈は Discussion へ)。従属変数ごとに段落、図表参照→主効果→交互作用→post-hoc の順。全仮説に supported/partially/not supported を明示。効果量併記、比較級は "than X" 必須。指標が多いときは役割で記述量を変える |
+| `discussion-orchestrator` | Discussion | Results の再掲でなくメカニズム説明。引用動詞(consistent with / contrasts with / extends)は文献の実際の主張を確認して選ぶ。交互作用なしも独立した発見として議論。示されたことと説明を分け、代替説明は比較の両側で検討 |
+| `design-implications-orchestrator` | Design Implications | 事実→推奨→トレードオフ→緩和策(引用付き)のセット。曖昧な最上級禁止。専門用語は初出で機能説明。応用文脈別(教育/エンタメ/訓練/長時間)の推奨。推奨は検証した範囲にとどめる |
+| `limitations-orchestrator` | Limitations / Future Directions | 太字ラベル付き 3-5 個。事実→許容理由→未解決の問い→field への意義の構造。実験結果から浮上した limitation を最低 1 つ。隠蔽も自虐もしない。束ねた属性は名指しし、未記録の観察と次論文の内容は 1〜2 文。方法・貢献と矛盾する「only」を書かない。長い段落は主張を弱めずに項目へ分ける |
 | `conclusion-orchestrator` | Conclusion | 2-4 段落(問題と手法→仮説対応の発見→新規知見→意義)。新情報・future work・内部ラベル(C1/H1)・未出の概念語は禁止。Abstract/Intro と整合 |
-| `writing-principles-orchestrator` | **全章共通** | 16 の横断原則: 曖昧な最上級、引用の正確な解釈、専門用語の説明、主張の保持、冗長性のバランス、比較対象、attribution、時制、能動態、投稿前 mechanical pass 等 |
+| `writing-principles-orchestrator` | **全章共通** | 19 の横断原則: 曖昧な最上級、引用の正確な解釈、専門用語の説明、主張の保持、冗長性のバランス、比較対象、attribution、時制、能動態、投稿前 mechanical pass、主張と操作の粒度、条件ラベル、予告した分析と結果の対応 等 |
 
 > **`writing-principles-orchestrator` は常に併用する**: 章別 skill は「その章の構造」を、`writing-principles-orchestrator` は「全章に効く英文原則」を扱います。subagent 経由なら起動手順に併読が組み込み済み。skill 単体で使う場合は「`abstract-orchestrator` と `writing-principles-orchestrator` を適用して」のように明示してください。
 
@@ -161,7 +162,7 @@ Full Paper執筆を支援する Claude Code 環境。
 
 ### `writing-principles`(チェッカー) — mechanical pass
 
-- `writing-principles-orchestrator` skill の 16 原則+チェックリストで検査する最終関門。grep できる項目(曖昧な最上級、浮いた比較級、`??`、未定義 \ref/\cite、`[OQ` 残り、anonymization)は実際に grep してヒット数を報告
+- `writing-principles-orchestrator` skill の 19 原則+チェックリストで検査する最終関門。grep できる項目(曖昧な最上級、浮いた比較級、`??`、未定義 \ref/\cite、`[OQ` 残り、anonymization)は実際に grep してヒット数を報告
 - 内容(研究の主張の良し悪し)には踏み込まない — それはレビュアーの仕事
 
 ### `paper-spec-writer` — docs/spec/ だけを書く

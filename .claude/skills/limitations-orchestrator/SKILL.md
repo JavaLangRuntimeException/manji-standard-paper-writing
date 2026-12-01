@@ -60,6 +60,7 @@ Limitations章は次の2つの間でバランスを取る：
 5. **技術的制約** (ハードウェア性能、検出精度)
 6. **生態学的妥当性** (実験室 vs 実応用)
 7. **実験結果から浮上した限界** (予想外の null / 交互作用の不在が示す境界)
+8. **刺激と条件の束** (各水準の刺激が 1 つ、複数の属性が同時に変わる)
 
 ### カテゴリ7（結果由来の限界）の重要性
 
@@ -151,6 +152,27 @@ would clarify whether our findings generalize across <範囲> or
 are specific to <検証した範囲>.
 ```
 
+### 例：刺激が 1 つ・属性を束ねた条件
+
+```
+\textbf{Single exemplars and bundled attributes.}
+Each level of <要因> was represented by one <刺激>, and the two differed 
+simultaneously in <属性1>, <属性2>, and <属性3>. The findings therefore 
+concern these implemented <刺激>, not <カテゴリ> in general, and we 
+cannot assign the differences to any single attribute. Future work 
+should manipulate <属性1> and <属性2> independently and sample 
+multiple <刺激> per level to test whether the pattern generalizes.
+```
+
+ポイント：
+- 「刺激が 1 つ」と一般的に書くだけでなく、**同時に変わっていた属性を具体的に名指しする**
+- 分離に必要な設計（属性を独立に操作する、各水準で複数の刺激を使う）を future work に書く
+
+## 実験中の観察と、次の研究の内容の置き場所
+
+- 実験者が見た参加者の様子など、**体系的に記録していない観察**は、Results や Discussion の根拠にしない。この章に「体系的には記録していない」と明記して 1〜2 文で置き、future work の動機にする
+- 次の論文で扱う予定の内容は、**問いの形で 1 文**にとどめる。分析結果や具体的な逸話まで書くと、本稿の主張の範囲がぼやけ、次の論文の新規性も削る
+
 ## ❌ Anti-patterns
 
 ### Anti-pattern 1: 過剰な self-deprecation
@@ -202,6 +224,30 @@ BAD:
 → Abstract / Intro / Discussion の claim 範囲と Limitations の制約範囲は整合させる。
    Claim を先に調整する方が良い。
 
+### Anti-pattern 6: 限界を書いて、主張はそのままにする
+
+```
+例: Limitations で「<属性> を分離していない」と認めつつ、
+    RQ・仮説・要因名・図のラベルは <構成概念> の効果のまま
+```
+
+→ 査読者は「問題は束ねた比較そのものではなく、主張がその比較で示せる範囲を超えていること」と判断する。
+   限界を認める文を足すより先に、主張と用語を直す（`writing-principles-orchestrator` 原則17）。
+
+### Anti-pattern 7: 限界の文が、方法や貢献と矛盾する
+
+```
+BAD:
+"We measured participants' responses only through questionnaire ratings."
+（実際はログも分析し、貢献にも挙げている）
+```
+
+→ 測ったもの、分析したもの、補足資料に置いたものを正確に書く。「only」「だけ」を含む文は、方法と貢献に照らして確かめる。
+
+### 長い限界の段落は、主張を弱めずに分ける
+
+1 つの段落に複数の限界が入っているときは、限界ごとに太字ラベルの項目に分ける。分けるときに、各限界の範囲、許容した理由、今後の検証を削らない。短くするのは、ほかの章と重なる記述だけにする。
+
 ## 既知の指摘に対する Rebuttal 準備
 
 査読で指摘されそうな点を先回りして Limitations に書くことで、reviewer を preempt できる：
@@ -222,6 +268,10 @@ BAD:
 - [ ] 太字ラベル（\textbf{}）でカテゴリが分かりやすくなっているか？
 - [ ] 実験結果から浮上した limitation（null / unexpected interaction / 境界条件）を少なくとも1つ含めたか？
 - [ ] 各 limitation が解消されると field に何が進むのかが1文で示されているか？
+- [ ] 束ねた条件や単一の刺激について、同時に変わっていた属性を具体的に書いたか？
+- [ ] 体系的に記録していない観察を、そう明記したうえで 1〜2 文にとどめたか？
+- [ ] 次の研究の内容を書きすぎていないか？（問いの形で 1 文）
+- [ ] 限界として認めた点について、他の章の主張と用語も同じ範囲に直したか？
 
 ## 実行時の手順
 
