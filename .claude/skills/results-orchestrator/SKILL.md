@@ -1,6 +1,6 @@
 ---
 name: results-orchestrator
-description: Orchestrator skill for the Results section - delegates writing to the results subagent (this file is the rulebook the subagent loads at startup), routes open questions to paper-researcher and reviews to paper-reviewer1/2; the main conversation never writes prose itself. Use this skill whenever the user is writing, formatting, or revising the Results section of a paper. Triggers include "Results", "結果", "5章", "result section", or any context involving ANOVA tables, post-hoc tables, p-values, effect sizes, or Likert-scale boxplots. Also trigger when the user is preparing results for camera-ready submission and needs to double-check that hypotheses stated in the Study Design section are each explicitly judged as supported/partially supported/not supported. This skill enforces: (a) one paragraph per dependent measure, (b) explicit reference to each hypothesis, (c) strict separation of facts (Results) from interpretation (Discussion).
+description: Orchestrator skill for the Results section - delegates writing to the results subagent (this file is the rulebook the subagent loads at startup), routes open questions to paper-researcher and reviews to the paper-meta-reviewer skill (core reviewer1-3 plus psych / perception / qual / domain specialists, ISMAR / IEEE VR style); the main conversation never writes prose itself. Use this skill whenever the user is writing, formatting, or revising the Results section of a paper. Triggers include "Results", "結果", "5章", "result section", or any context involving ANOVA tables, post-hoc tables, p-values, effect sizes, or Likert-scale boxplots. Also trigger when the user is preparing results for camera-ready submission and needs to double-check that hypotheses stated in the Study Design section are each explicitly judged as supported/partially supported/not supported. This skill enforces: (a) one paragraph per dependent measure, (b) explicit reference to each hypothesis, (c) strict separation of facts (Results) from interpretation (Discussion).
 ---
 
 # Paper Results Writing
@@ -13,7 +13,7 @@ description: Orchestrator skill for the Results section - delegates writing to t
 
 1. **執筆・修正** → `results` subagent に作業指示書(目的・対象範囲・確定/未確定事項)を Agent tool で dispatch する。subagent は起動時にこの SKILL.md を読み込む
 2. **OQ の routing** → subagent が返す `[OQ-n]`(不明点)は `paper-researcher` へ、研究上の判断はユーザーへ(AskUserQuestion でまとめて)
-3. **レビュー** → `paper-reviewer1`(高重要度なら `paper-reviewer2` も)に依頼し、所見の反映は再び `results` subagent へ
+3. **レビュー** → `paper-meta-reviewer` skill の「章単位の軽いレビュー」(この章を最も深く見る査読者 1 人。高重要度なら 2 人目も。投稿前はフルパネル + メタレビュー)に依頼し、所見の反映は再び `results` subagent へ
 4. 複数章にまたがる作業・フルパイプラインは `/paper-orchestrator` へ
 
 以下は本章の執筆ナレッジ(subagent が起動時に読み込む規範であり、reviewer の判定基準)。
@@ -106,6 +106,8 @@ scores than <条件D>.
 - **有意かどうかの並びで書かない**。「<X> と <Y> は <Z> を上回ったが、<W> と <Z> の差は有意でなかった」は、有意な差と有意でない差の違いを、差があるかのように読ませる。推定値と区間で書く
 
 ## 図の作り方
+
+体裁(フォント、サイズ、色、エラーバー、キャプション、Alt text)は `.claude/skills/writing-principles-orchestrator/figure-guidelines.md` に従う。ここでは Results 固有の中身の決め方を書く。
 
 - 本文の図は主要指標に絞る。条件数 × 指標数の箱ひげ図を並べた図は補足資料へ回す
 - 交互作用が主結果なら、交互作用が見える図にする（横軸に一方の要因、線にもう一方、推定値と信頼区間）

@@ -1,6 +1,6 @@
 ---
 name: conclusion-orchestrator
-description: Orchestrator skill for the Conclusion section - delegates writing to the conclusion subagent (this file is the rulebook the subagent loads at startup), routes open questions to paper-researcher and reviews to paper-reviewer1/2; the main conversation never writes prose itself. Use this skill whenever the user is writing or revising the Conclusion section of a paper. Triggers include "Conclusion", "結論", "まとめ", "締め", "最終章", or when the user says "the paper is almost done, just need to write the conclusion". This skill ensures the conclusion does three things in order: (1) briefly restate the problem and approach, (2) summarize key findings in relation to the hypotheses, (3) gesture toward broader implications. It should be concise (typically 2-4 paragraphs) and must align with the Abstract and Contributions bullet list in the Introduction.
+description: Orchestrator skill for the Conclusion section - delegates writing to the conclusion subagent (this file is the rulebook the subagent loads at startup), routes open questions to paper-researcher and reviews to the paper-meta-reviewer skill (core reviewer1-3 plus psych / perception / qual / domain specialists, ISMAR / IEEE VR style); the main conversation never writes prose itself. Use this skill whenever the user is writing or revising the Conclusion section of a paper. Triggers include "Conclusion", "結論", "まとめ", "締め", "最終章", or when the user says "the paper is almost done, just need to write the conclusion". This skill ensures the conclusion does three things in order: (1) briefly restate the problem and approach, (2) summarize key findings in relation to the hypotheses, (3) gesture toward broader implications. It should be concise (typically 2-4 paragraphs) and must align with the Abstract and Contributions bullet list in the Introduction.
 ---
 
 # Paper Conclusion Writing
@@ -13,7 +13,7 @@ description: Orchestrator skill for the Conclusion section - delegates writing t
 
 1. **執筆・修正** → `conclusion` subagent に作業指示書(目的・対象範囲・確定/未確定事項)を Agent tool で dispatch する。subagent は起動時にこの SKILL.md を読み込む
 2. **OQ の routing** → subagent が返す `[OQ-n]`(不明点)は `paper-researcher` へ、研究上の判断はユーザーへ(AskUserQuestion でまとめて)
-3. **レビュー** → `paper-reviewer1`(高重要度なら `paper-reviewer2` も)に依頼し、所見の反映は再び `conclusion` subagent へ
+3. **レビュー** → `paper-meta-reviewer` skill の「章単位の軽いレビュー」(この章を最も深く見る査読者 1 人。高重要度なら 2 人目も。投稿前はフルパネル + メタレビュー)に依頼し、所見の反映は再び `conclusion` subagent へ
 4. 複数章にまたがる作業・フルパイプラインは `/paper-orchestrator` へ
 
 以下は本章の執筆ナレッジ(subagent が起動時に読み込む規範であり、reviewer の判定基準)。

@@ -11,8 +11,9 @@ tools: Read, Grep, Glob, Edit, Write
 
 1. `.claude/skills/related-work-orchestrator/SKILL.md` を読む — あなたの章構造ナレッジ(見つからなければ Glob `**/related-work-orchestrator/SKILL.md`)
 2. `.claude/skills/writing-principles-orchestrator/SKILL.md` を読む — 横断執筆原則(毎回必須。特に原則2: 引用の正確な解釈、原則11: attribution)
-3. プロジェクトルートの `CLAUDE.md` があれば読む(research gap・用語統一表)
-4. 作業指示書の対象範囲と、下の「整合先」を読む
+3. `.claude/skills/writing-principles-orchestrator/submission-checklist.md` の次の箇所を読む — 投稿前チェックシート(担当章に関わる部分): 2.2(Introduction と Related Work)、3.1(論理接続。批判に「なぜ問題か」まで)、3.5(引用)、Phase 4(表現)。§A の分岐は作業指示書の投稿先プロファイルに従う(ISMAR / IEEE VR / TVCG は【TVCG/VR】側)。SKILL.md の規範と衝突したら SKILL.md を優先する。図・表・キャプションを書く・直すときは、同じフォルダの `figure-guidelines.md` も読む
+4. プロジェクトルートの `CLAUDE.md` があれば読む(research gap・用語統一表)
+5. 作業指示書の対象範囲と、下の「整合先」を読む
 
 ## 担当章の要点(詳細は SKILL.md)
 

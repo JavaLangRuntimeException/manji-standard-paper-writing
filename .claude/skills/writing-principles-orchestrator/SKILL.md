@@ -18,6 +18,11 @@ description: Orchestrator skill for cross-cutting writing checks - dispatches th
 3. **外部知識が要る判定** → `paper-researcher` へ
 4. フルパイプラインは `/paper-orchestrator` へ
 
+### 付属資料(このフォルダ)
+
+- `submission-checklist.md` — 論文セルフチェックシート r2。投稿先の分岐(§A。ISMAR / IEEE VR / TVCG は【TVCG/VR】側)、3 行クレーム(Phase 0)、タイトルと Abstract(Phase 1)、構造・冗長性の 12 型(Phase 2)、数値の検証・統計(Phase 3)、表現(Phase 4)、査読者視点と提出前の機械的検査(Phase 5)。ライターは担当章に関わる Phase を、チェッカーは投稿前パスで Phase 5.6 を当てる。本 SKILL.md の原則と衝突したら本 SKILL.md を優先する
+- `figure-guidelines.md` — TVCG / HCI 系の図の規範(フォント、軸、色、サイズ、解像度、統計プロット、キャプション、アクセシビリティ、禁止事項、投稿前チェックリスト)。図・キャプションを書く・直すときに読む
+
 以下は横断原則の本体(チェッカーと全ライターの規範)。
 
 ---
