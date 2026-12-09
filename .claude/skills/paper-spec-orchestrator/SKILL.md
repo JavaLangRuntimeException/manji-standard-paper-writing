@@ -11,6 +11,7 @@ description: Spec-writing pipeline manager for paper changes. Use BEFORE editing
 ## いつ使うか
 
 - 章構成の変更、主張・contribution の変更、実験/分析の追加記述、メジャーリバイズ、査読対応方針
+- **新しい論文を書き始める前**(Reality Check を通す。下の「新しい論文の Reality Check」)
 - 逆に、誤字修正や段落内の表現改善などは spec 不要 → 直接 `/paper-orchestrator` へ
 
 ## チーム(Agent tool, subagent_type で指名)
@@ -35,6 +36,7 @@ description: Spec-writing pipeline manager for paper changes. Use BEFORE editing
 - 既存 spec(`docs/spec/*.md`)との重複・競合を確認する
 - spec の骨子(変更点の候補リスト)を短く提示する
 - 査読対応・再投稿の場合は、下の「査読対応・再投稿の方針を作るとき」を先に適用する
+- 新しい論文、または中核の主張・contribution を変える場合は、下の「新しい論文の Reality Check」を先に適用する
 
 ### 2. Research(必要時)
 - 断定できない前提・文献的裏付け・引用文献の実際の主張 → `paper-researcher` へまとめて dispatch
@@ -55,6 +57,18 @@ description: Spec-writing pipeline manager for paper changes. Use BEFORE editing
 - 「実装は `/paper-orchestrator` で `docs/spec/NNNN-...` を指定して実行」と案内して終了
 - 実装まで一気に頼まれている場合は、そのまま `/paper-orchestrator` の手順に移行してよい(spec の内容を確定事項として展開する)
 
+## 新しい論文の Reality Check
+
+新しい論文の執筆や中核の主張の変更の前に、`reality-check.md`(このフォルダ。IIS Lab の Research Reality Check を MSPW 用に整理したもの)の 4 段を spec に書かせる。
+
+1. **答えの素材を集める**: `CLAUDE.md`・実験データの所在・既存の原稿から自分で読める範囲を確認し、読めない項目(研究の動機、ターゲットユーザの規模、競合、設計判断の理由)は AskUserQuestion でユーザーに聞く。**もっともらしい答えを作らない**
+2. **競合と関連研究**: 「What are the classics? / Who are competitors? / Aren't you missing important related work?」の答えは paper-researcher に調べさせる(直近の ISMAR / IEEE VR / TVCG / CHI / UIST と、一番古い関連論文)
+3. **spec に書く**: `paper-spec-writer` に、§1 Idea Overview → §2 Execution Strategy → §3 Devil's Review(各問いに論拠つきで答える。「問題ない」だけは差し戻す)→ §4 Executive Summary(30 秒説明 7〜8 文、1 文説明)の順で書かせる。最後に `submission-checklist.md` Phase 0 の 3 行クレーム(Mission / Solution / Evaluation)を書き、Reality Check の答えと矛盾しないことを確かめる
+4. **第三者の目**: 書けたら、`paper-meta-reviewer` skill の査読者パネル(研究計画に当たる専門査読者を含む)に、**spec を対象に** Devil's Review の担当分だけを問わせる(作業指示書に「対象は研究計画。点数はつけず、§3 の各問いへの答えの弱い箇所を Weaknesses として返す」と書く)。弱い箇所は spec に戻して直す
+5. **章への対応**: 承認後、`reality-check.md` 末尾の「論文の章との対応」に従って、各章のライターへの確定事項として展開できる形にしておく(Title ← 1 文説明、Abstract ← 30 秒説明、Contributions ← How radical / How unique、など)。Executive Summary と 3 行クレームは `CLAUDE.md` にも転記するようユーザーに勧める
+
+Devil's Review で答えられない問いが残ったら、それは査読で必ず突かれる。spec の open questions に入れ、ユーザーの判断(主張を下げる、評価を足す、ターゲットを絞る)にかける。
+
 ## 査読対応・再投稿の方針を作るとき
 
 不採録や大きな修正要求を受けた後は、章ごとの差分に入る前に次の 7 つを固める。共著者と方針を合わせる段階なら、これらと「章ごとの今 → 変更後」を箇条書きにした短い方針メモで足りる。spec はその後に作る。
@@ -62,6 +76,7 @@ description: Spec-writing pipeline manager for paper changes. Use BEFORE editing
 ### 1. 査読の仕分け
 
 - **メタレビューが挙げる中心の問題**を 1 文で書き出す。個別のコメントは、その問題の例であることが多い
+- 実際の査読が手元に無い段階(投稿前)なら、`paper-meta-reviewer` skill の模擬査読(`docs/reviews/`)の Action table を同じ扱いで仕分けてよい。実際の査読が届いたら、模擬査読で挙がっていた点と照合し、見落としていた観点を記録する
 - コメントを 4 種に分ける: (a) 主張の範囲、(b) 既存データでできる追加分析、(c) 方法の記述不足、(d) 提示(ラベル、図表、構成)
 - (b) の結果で (a) の書き方がさらに狭まることがある。文章を確定する前に分析する
 - **査読者が強みとして挙げた点**を一覧にし、改稿で削らない。主張を絞るときに言わなさすぎになるのを防ぐ

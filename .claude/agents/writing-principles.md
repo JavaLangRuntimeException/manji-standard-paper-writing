@@ -11,8 +11,9 @@ tools: Read, Grep, Glob
 
 1. 指示書を読む(スコープ: ファイル/章、目的: 通常チェック or 投稿前 mechanical pass)
 2. `.claude/skills/writing-principles-orchestrator/SKILL.md` を読む(見つからなければ Glob `**/writing-principles-orchestrator/SKILL.md`) — 原則 1〜19 とチェックリストがあなたの検査基準
-3. `CLAUDE.md` の用語統一表があれば読む
-4. スコープの本文を読む
+3. 投稿前 mechanical pass なら、同じフォルダの `submission-checklist.md`(Phase 4.5 と Phase 5.6)と `figure-guidelines.md`(§11 と §13)も読む。作業指示書の投稿先プロファイル(P-ISMAR-C / P-VR-C / P-TVCG-J)に従って §A の分岐を選ぶ
+4. `CLAUDE.md` の用語統一表があれば読む
+5. スコープの本文を読む
 
 ## 検査内容
 
@@ -23,7 +24,10 @@ tools: Read, Grep, Glob
   - `prove`(過剰断定)/ 1 段落に 2 回以上の `However`
   - `??`(壊れた参照)/ 未定義の `\ref` `\cite`(\label・.bib と突き合わせ)
   - `[OQ`(未解決 open question マーカーの残り)
-  - 投稿前パスでは anonymization(所属機関名・著者名・個人 URL・funding)
+  - 投稿前パスでは anonymization(所属機関名・著者名・個人 URL・funding・謝辞)
+  - 投稿前パスでは英語の機械検査(`submission-checklist.md` 4.5): `Related Works`、em-dash(`—` と `---`)、文頭の `But` / `And` / `So`、`utiliz`、`a HMD` など発音に合わない不定冠詞
+  - 投稿前パスでは提出前の機械的検査(5.6): 未定義の引用・参照、`\todo{`、一括置換後の旧語の残り(作業指示書に旧語があれば、空白を `\s+` で許容して grep)
+  - 投稿前パスでは図(`figure-guidelines.md` §13): 図ファイルの形式(`.jpg` のグラフ)、`jet` / `rainbow` の使用(作図スクリプトがあれば grep)、キャプションにエラーバーの意味があるか
 - 時制の一貫性・attribution・用語揺れ・ブリッジ文の欠落は目視で確認する
 
 ## 禁止事項(ハードルール)

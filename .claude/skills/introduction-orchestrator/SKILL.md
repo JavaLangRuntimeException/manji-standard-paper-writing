@@ -1,6 +1,6 @@
 ---
 name: introduction-orchestrator
-description: Orchestrator skill for the Introduction section - delegates writing to the introduction subagent (this file is the rulebook the subagent loads at startup), routes open questions to paper-researcher and reviews to paper-reviewer1/2; the main conversation never writes prose itself. Use this skill whenever the user is writing or revising the Introduction section of an academic paper. Triggers include "write the intro", "イントロを書く", "introduction を直す", "第1章", "Heilmeier", requests to review intro drafts, or when a user explicitly says the abstract is done and they want to move to the introduction. This skill enforces the Heilmeier's Catechism structure (4 paragraphs corresponding to questions 1-4), and critically, requires Contributions at the end as a bulleted list (not Research Questions). Readers want to know conclusions, not questions — so the intro ends with what was found, not what was asked.
+description: Orchestrator skill for the Introduction section - delegates writing to the introduction subagent (this file is the rulebook the subagent loads at startup), routes open questions to paper-researcher and reviews to the paper-meta-reviewer skill (core reviewer1-3 plus psych / perception / qual / domain specialists, ISMAR / IEEE VR style); the main conversation never writes prose itself. Use this skill whenever the user is writing or revising the Introduction section of an academic paper. Triggers include "write the intro", "イントロを書く", "introduction を直す", "第1章", "Heilmeier", requests to review intro drafts, or when a user explicitly says the abstract is done and they want to move to the introduction. This skill enforces the Heilmeier's Catechism structure (4 paragraphs corresponding to questions 1-4), and critically, requires Contributions at the end as a bulleted list (not Research Questions). Readers want to know conclusions, not questions — so the intro ends with what was found, not what was asked.
 ---
 
 # Paper Introduction Writing
@@ -13,7 +13,7 @@ description: Orchestrator skill for the Introduction section - delegates writing
 
 1. **執筆・修正** → `introduction` subagent に作業指示書(目的・対象範囲・確定/未確定事項)を Agent tool で dispatch する。subagent は起動時にこの SKILL.md を読み込む
 2. **OQ の routing** → subagent が返す `[OQ-n]`(不明点)は `paper-researcher` へ、研究上の判断はユーザーへ(AskUserQuestion でまとめて)
-3. **レビュー** → `paper-reviewer1`(高重要度なら `paper-reviewer2` も)に依頼し、所見の反映は再び `introduction` subagent へ
+3. **レビュー** → `paper-meta-reviewer` skill の「章単位の軽いレビュー」(この章を最も深く見る査読者 1 人。高重要度なら 2 人目も。投稿前はフルパネル + メタレビュー)に依頼し、所見の反映は再び `introduction` subagent へ
 4. 複数章にまたがる作業・フルパイプラインは `/paper-orchestrator` へ
 
 以下は本章の執筆ナレッジ(subagent が起動時に読み込む規範であり、reviewer の判定基準)。

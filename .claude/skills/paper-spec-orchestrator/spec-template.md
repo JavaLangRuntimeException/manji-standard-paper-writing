@@ -13,6 +13,20 @@ related-specs: []
 
 <なぜこの変更が必要か。ユーザー要求・査読コメント・発見された不整合など>
 
+## 1.5 Reality Check(新しい論文・中核の主張を変える場合のみ。`reality-check.md` に従う)
+
+- **Executive Summary(1 文)**: <タイトルの素>
+- **Executive Summary(30 秒)**: <7〜8 文: 何を / どんな問題を / なぜ重要か / ユニークな点 / メリット>
+- **3 行クレーム**: Mission: <...> / Solution: <...> / Evaluation: <...>
+- **Devil's Review**: <各問いに論拠つきで。答えられない問いは §6 Open questions へ>
+  - Why does your idea really matter?: <...>
+  - Aren't you just building toys? / solving toy problems?: <...>
+  - Isn't your system just all known? / small delta?: <...>
+  - Aren't you missing important related work?: <最も近い研究と差分、一番古い関連論文>
+  - Do your limitations make your system useless?: <...>
+  - Aren't you designing however you like?: <設計とパラメタの根拠>
+  - Aren't you cheating in your evaluations?: <指標・タスク・条件・参加者の選び方の理由>
+
 ## 2. 現状
 
 <対象箇所の現状。必ず実ファイルに基づいて書く>
